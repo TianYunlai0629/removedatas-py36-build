@@ -4,9 +4,9 @@ from setuptools import setup, Extension
 from Cython.Build import cythonize
 
 setup(
-    name="removedatas_new",
+    name="removedatas",
     ext_modules=cythonize(
-        [Extension("removedatas_new", ["removedatas_new.py"])],
+        [Extension("removedatas", ["removedatas.py"])],
         compiler_directives={"language_level": "3"},
     ),
 )
