@@ -24,25 +24,28 @@ jobs:
           python -V
           python -m pip install --no-cache-dir "Cython==0.29.37" "setuptools<60"
 
+      - name: Prepare source as removedatas.py
+        run: cp removedatas_new.py removedatas.py
+
       - name: Compile Cython extension
         run: |
           source "$HOME/miniconda/etc/profile.d/conda.sh"
           conda activate py36
           python setup.py build_ext --inplace
-          ls -l removedatas_new*.so
-          file removedatas_new*.so
-          nm -D removedatas_new.cpython-36m-x86_64-linux-gnu.so | grep PyInit_removedatas_new
+          ls -l removedatas*.so
+          file removedatas.cpython-36m-x86_64-linux-gnu.so
+          nm -D removedatas.cpython-36m-x86_64-linux-gnu.so | grep PyInit_removedatas
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: removedatas-linux-py36-so
-          path: removedatas_new.cpython-36m-x86_64-linux-gnu.so
+          path: removedatas.cpython-36m-x86_64-linux-gnu.so
 
       - name: Commit so to repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add removedatas_new.cpython-36m-x86_64-linux-gnu.so
+          git add removedatas.cpython-36m-x86_64-linux-gnu.so
           git commit -m "build linux py36 so [skip ci]" || true
           git push || true
